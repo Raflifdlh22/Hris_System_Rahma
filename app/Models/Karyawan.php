@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Karyawan extends Model
+{
+    protected $table = 'karyawans';
+    protected $fillable = ['nama', 'email', 'jabatan', 'no_hp'];
+
+    // 🔗 Relasi ke Absensi
+    public function absensis()
+    {
+        return $this->hasMany(Absensi::class);
+    }
+
+    // 🔗 Relasi ke Cuti
+    public function cutis()
+    {
+        return $this->hasMany(Cuti::class);
+    }
+}
