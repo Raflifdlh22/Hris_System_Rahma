@@ -7,7 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 class Absensi extends Model
 {
     protected $table = 'absensis';
-    protected $fillable = ['karyawan_id', 'tanggal', 'jam_masuk', 'status'];
+    protected $fillable = [
+        'karyawan_id',
+        'tanggal',
+        'jam_masuk',
+        'status'
+    ];
     protected $casts = [
         'tanggal' => 'date',
         'jam_masuk' => 'datetime:H:i',

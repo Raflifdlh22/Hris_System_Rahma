@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Karyawan extends Model
 {
     protected $table = 'karyawans';
-    protected $fillable = ['nama', 'email', 'jabatan', 'no_hp'];
+    protected $fillable = ['name', 'email', 'jabatan', 'no_hp'];
 
     // 🔗 Relasi ke Absensi
     public function absensis()
