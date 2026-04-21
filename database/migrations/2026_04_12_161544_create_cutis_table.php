@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('cutis', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('karyawan_id')->constrained('karyawans')->onDelete('cascade');
+            $table->date('tanggal_mulai');
+            $table->date('tanggal_selesai');
+            $table->enum('jenis_cuti', ['Cuti Tahunan', 'Cuti Sakit', 'Cuti Izin'])->default('Cuti Tahunan');
+            $table->text('alasan')->nullable();
+            $table->enum('status', ['pending', 'disetujui', 'ditolak'])->default('pending');
             $table->timestamps();
         });
     }

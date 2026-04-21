@@ -5,7 +5,7 @@
 <form action="{{ route('karyawan.update', $karyawan->id) }}" method="POST">
 @csrf
 @method('PUT')
-<input type="text" name="name" class="form-control mb-2" placeholder="Nama" value="{{ $karyawan->name }}">
+<input type="text" name="nama" class="form-control mb-2" placeholder="Nama" value="{{ $karyawan->nama }}">
 <input type="email" name="email" class="form-control mb-2" placeholder="Email" value="{{ $karyawan->email }}">
 <input type="text" name="jabatan" class="form-control mb-2" placeholder="Jabatan" value="{{ $karyawan->jabatan }}">
 <input type="text" name="no_hp" class="form-control mb-2" placeholder="No HP" value="{{ $karyawan->no_hp }}">
