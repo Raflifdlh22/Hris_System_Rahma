@@ -14,17 +14,23 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth'])->group(function () {
     // --- PROFILE ROUTES ---
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     // --- CUTI ROUTES ---
-    Route::get('/cuti', [CutiController::class, 'index'])->name('cuti.index');
-    Route::get('/cuti/create', [CutiController::class, 'create'])->name('cuti.create');
-    Route::post('/cuti/store', [CutiController::class, 'store'])->name('cuti.store');
-    Route::post('/cuti/{id}/approve', [CutiController::class, 'approve'])->name('cuti.approve');
-    Route::post('/cuti/{id}/reject', [CutiController::class, 'reject'])->name('cuti.reject');
+    Route::middleware(['auth', 'role:admin'])->group(function () {
+        Route::get('/cuti', [CutiController::class, 'index'])->name('cuti.index');
+        Route::get('/cuti/{id}/approve', [CutiController::class, 'approve'])->name('cuti.approve');
+        Route::get('/cuti/{id}/reject', [CutiController::class, 'reject'])->name('cuti.reject');
+    });
+
+    Route::middleware(['auth', 'role:pegawai'])->group(function () {
+        Route::get('/cuti/create', [CutiController::class, 'create'])->name('cuti.create');
+        Route::post('/cuti/store', [CutiController::class, 'store'])->name('cuti.store');
+    });
+
     Route::resource('karyawan', KaryawanController::class);
 });
 

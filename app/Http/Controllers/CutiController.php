@@ -33,7 +33,7 @@ class CutiController extends Controller
         ]);
 
         Cuti::create([
-            'karyawan_id' => $request->karyawan_id,
+            'karyawan_id' => auth()->id(),
             'tanggal_mulai' => $request->tanggal_mulai,
             'tanggal_selesai' => $request->tanggal_selesai,
             'alasan' => $request->alasan,
