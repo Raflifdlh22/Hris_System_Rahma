@@ -7,7 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 class Karyawan extends Model
 {
     protected $table = 'karyawans';
-    protected $fillable = ['name', 'email', 'jabatan', 'no_hp'];
+    protected $fillable = [
+        'user_id',
+        'name',
+        'email',
+        'jabatan',
+        'no_hp'
+    ];
 
     // 🔗 Relasi ke Absensi
     public function absensis()
@@ -19,5 +25,9 @@ class Karyawan extends Model
     public function cutis()
     {
         return $this->hasMany(Cuti::class);
+    }
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

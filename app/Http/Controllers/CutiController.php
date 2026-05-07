@@ -3,32 +3,64 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cuti;
-use App\Models\Karyawan;
 use Illuminate\Http\Request;
 
 class CutiController extends Controller
 {
-    // 👨‍💼 Admin lihat semua
+    // =====================================================
+    // INDEX CUTI
+    // =====================================================
     public function index()
     {
-        $cutis = Cuti::with('karyawan')->latest()->get();
+        // PEGAWAI → hanya lihat cuti sendiri
+        if (auth()->user()->hasRole('pegawai')) {
+
+            $cutis = Cuti::with('karyawan')
+                ->where('karyawan_id', auth()->id())
+                ->latest()
+                ->get();
+        }
+
+        // MANAGER → lihat pending approval
+        elseif (auth()->user()->hasRole('manager')) {
+
+            $cutis = Cuti::with('karyawan')
+                ->where('status', 'pending')
+                ->latest()
+                ->get();
+        }
+
+        // ADMIN & HRD → lihat semua
+        else {
+
+            $cutis = Cuti::with('karyawan')
+                ->latest()
+                ->get();
+        }
+
         return view('cuti.index', compact('cutis'));
     }
 
-    // 👤 Form pegawai
+
+
+    // =====================================================
+    // FORM PENGAJUAN CUTI
+    // =====================================================
     public function create()
     {
-        $karyawans = Karyawan::all();
-        return view('cuti.create', compact('karyawans'));
+        return view('cuti.create');
     }
 
-    // 👤 Simpan pengajuan
+
+
+    // =====================================================
+    // SIMPAN CUTI
+    // =====================================================
     public function store(Request $request)
     {
         $request->validate([
-            'karyawan_id' => 'required',
-            'tanggal_mulai' => 'required',
-            'tanggal_selesai' => 'required',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_selesai' => 'required|date|after_or_equal:tanggal_mulai',
             'alasan' => 'required'
         ]);
 
@@ -40,24 +72,40 @@ class CutiController extends Controller
             'status' => 'pending'
         ]);
 
-        return redirect()->back()->with('success', 'Pengajuan cuti berhasil');
+        return redirect()
+            ->back()
+            ->with('success', 'Pengajuan cuti berhasil dikirim');
     }
 
-    // ✅ Approval
+
+
+    // =====================================================
+    // APPROVE CUTI
+    // =====================================================
     public function approve($id)
     {
         $cuti = Cuti::findOrFail($id);
-        $cuti->update(['status' => 'disetujui']);
 
-        return back()->with('success', 'Cuti disetujui');
+        $cuti->update([
+            'status' => 'disetujui'
+        ]);
+
+        return back()->with('success', 'Cuti berhasil disetujui');
     }
 
-    // ❌ Tolak
+
+
+    // =====================================================
+    // REJECT CUTI
+    // =====================================================
     public function reject($id)
     {
         $cuti = Cuti::findOrFail($id);
-        $cuti->update(['status' => 'ditolak']);
 
-        return back()->with('success', 'Cuti ditolak');
+        $cuti->update([
+            'status' => 'ditolak'
+        ]);
+
+        return back()->with('success', 'Cuti berhasil ditolak');
     }
 }
