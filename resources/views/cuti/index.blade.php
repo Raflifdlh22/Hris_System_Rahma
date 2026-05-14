@@ -23,7 +23,7 @@
 @foreach($cutis as $c)
 <tr>
     <td>{{ $loop->iteration }}</td>
-    <td>{{ $c->karyawan->name }}</td>
+    <td>{{ $c->karyawan->name ?? '-' }}</td>
     <td>{{ \Carbon\Carbon::parse($c->tanggal_mulai)->format('d M Y') }}</td>
     <td>{{ \Carbon\Carbon::parse($c->tanggal_selesai)->format('d M Y') }}</td>
 

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\KaryawanController;
 use App\Http\Controllers\CutiController;
+use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\Admin\UserController;
 
 /*
@@ -106,7 +107,6 @@ Route::middleware(['auth'])->group(function () {
     // MANAGER
     // =====================================================
     Route::middleware(['role:manager|admin'])->prefix('manager')->group(function () {
-
         // dashboard
         Route::get('/dashboard', function () {
             return view('manager.dashboard');
@@ -128,7 +128,6 @@ Route::middleware(['auth'])->group(function () {
     // PEGAWAI
     // =====================================================
     Route::middleware(['role:pegawai|admin'])->prefix('pegawai')->group(function () {
-
         // dashboard
         Route::get('/dashboard', function () {
             return view('pegawai.dashboard');
@@ -145,6 +144,16 @@ Route::middleware(['auth'])->group(function () {
         // simpan pengajuan
         Route::post('/cuti/store', [CutiController::class, 'store'])
             ->name('pegawai.cuti.store');
+
+        // absensi
+        Route::get('/absensi', [AbsensiController::class, 'index'])
+            ->name('pegawai.absensi.index');
+
+        Route::get('/absensi/create', [AbsensiController::class, 'create'])
+            ->name('pegawai.absensi.create');
+
+        Route::post('/absensi/store', [AbsensiController::class, 'store'])
+            ->name('pegawai.absensi.store');
     });
 });
 

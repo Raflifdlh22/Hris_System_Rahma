@@ -6,22 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class Absensi extends Model
 {
-    protected $table = 'absensis';
     protected $fillable = [
-        'karyawan_id',
+        'user_id',
         'tanggal',
         'jam_masuk',
+        'jam_keluar',
+        'latitude',
+        'longitude',
+        'foto',
+        'jarak',
         'status'
     ];
-    protected $casts = [
-        'tanggal' => 'date',
-        'jam_masuk' => 'datetime:H:i',
-        'jam_keluar' => 'datetime:H:i',
-    ];
 
-    // 🔗 Relasi ke Karyawan
-    public function karyawan()
+    public function user()
     {
-        return $this->belongsTo(Karyawan::class);
+        return $this->belongsTo(User::class);
     }
 }

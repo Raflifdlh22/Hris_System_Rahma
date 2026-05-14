@@ -12,12 +12,32 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('absensis', function (Blueprint $table) {
+
             $table->id();
-            $table->foreignId('karyawan_id')->constrained('karyawans')->onDelete('cascade');
+
+            $table->foreignId('user_id')->constrained();
+
             $table->date('tanggal');
-            $table->time('jam_masuk');
+
+            $table->time('jam_masuk')->nullable();
             $table->time('jam_keluar')->nullable();
-            $table->enum('status', ['Hadir', 'Sakit', 'Izin', 'Alpha'])->default('Hadir');
+
+            // GPS
+            $table->double('latitude')->nullable();
+            $table->double('longitude')->nullable();
+
+            // foto selfie
+            $table->string('foto')->nullable();
+
+            // jarak meter
+            $table->double('jarak')->nullable();
+
+            $table->enum('status', [
+                'hadir',
+                'telat',
+                'izin'
+            ])->default('hadir');
+
             $table->timestamps();
         });
     }

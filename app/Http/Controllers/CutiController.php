@@ -15,8 +15,8 @@ class CutiController extends Controller
         // PEGAWAI → hanya lihat cuti sendiri
         if (auth()->user()->hasRole('pegawai')) {
 
-            $cutis = Cuti::with('karyawan')
-                ->where('karyawan_id', auth()->id())
+            $cutis = Cuti::with('user')
+                ->where('user_id', auth()->id())
                 ->latest()
                 ->get();
         }
@@ -24,7 +24,7 @@ class CutiController extends Controller
         // MANAGER → lihat pending approval
         elseif (auth()->user()->hasRole('manager')) {
 
-            $cutis = Cuti::with('karyawan')
+            $cutis = Cuti::with('user')
                 ->where('status', 'pending')
                 ->latest()
                 ->get();
@@ -33,7 +33,7 @@ class CutiController extends Controller
         // ADMIN & HRD → lihat semua
         else {
 
-            $cutis = Cuti::with('karyawan')
+            $cutis = Cuti::with('user')
                 ->latest()
                 ->get();
         }
@@ -65,7 +65,7 @@ class CutiController extends Controller
         ]);
 
         Cuti::create([
-            'karyawan_id' => auth()->id(),
+            'user_id' => auth()->id(),
             'tanggal_mulai' => $request->tanggal_mulai,
             'tanggal_selesai' => $request->tanggal_selesai,
             'alasan' => $request->alasan,

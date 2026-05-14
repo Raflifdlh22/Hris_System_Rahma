@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('cutis', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('karyawan_id')->constrained('karyawans')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->date('tanggal_mulai');
             $table->date('tanggal_selesai');
             $table->enum('jenis_cuti', ['Cuti Tahunan', 'Cuti Sakit', 'Cuti Izin'])->default('Cuti Tahunan');

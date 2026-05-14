@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
 
 class Cuti extends Model
 {
     protected $table = 'cutis';
     protected $fillable = [
-        'karyawan_id',
+        'user_id',
         'tanggal_mulai',
         'tanggal_selesai',
         'alasan'
@@ -19,8 +20,8 @@ class Cuti extends Model
     ];
 
     // 🔗 Relasi ke Karyawan
-    public function karyawan()
+    public function user()
     {
-        return $this->belongsTo(Karyawan::class);
+        return $this->belongsTo(user::class);
     }
 }
