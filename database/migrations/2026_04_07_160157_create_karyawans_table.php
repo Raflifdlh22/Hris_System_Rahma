@@ -12,14 +12,31 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('karyawans', function (Blueprint $table) {
+
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
+
+
+            // RELASI KE USERS
+            $table->foreignId('user_id')
+                ->constrained()
+                ->onDelete('cascade');
+
+
+            // DATA KARYAWAN
             $table->string('jabatan');
+
             $table->string('no_hp')->nullable();
+
+            $table->text('alamat')->nullable();
+
+            $table->string('foto')->nullable();
+
+
             $table->timestamps();
         });
     }
+
+
 
     /**
      * Reverse the migrations.

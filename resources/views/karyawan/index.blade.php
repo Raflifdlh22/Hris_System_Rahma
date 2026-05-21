@@ -27,10 +27,10 @@
             @foreach($karyawans as $k)
             <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $k->name }}</td>
-                <td>{{ $k->email }}</td>
+                <td>{{ $k->user->name ?? '-' }}</td>
+                <td>{{ $k->user->email ?? '-' }}</td>
                 <td>{{ $k->jabatan }}</td>
-                <td>{{ $k->no_hp }}</td>
+                <td>{{ $k->no_hp ?? '-' }}</td>
                 <td>
                     <a href="{{ route('karyawan.edit', $k->id) }}" class="btn btn-warning btn-sm">Edit</a>
 

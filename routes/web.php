@@ -6,6 +6,9 @@ use App\Http\Controllers\KaryawanController;
 use App\Http\Controllers\CutiController;
 use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\Admin\UserController;
+use App\Models\User;
+use App\Models\Absensi;
+use App\Models\Cuti;
 
 /*
 |--------------------------------------------------------------------------
@@ -24,19 +27,19 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
 
     if (auth()->user()->hasRole('admin')) {
-        return redirect('/admin/dashboard');
+        return redirect()->route('admin.dashboard');
     }
 
     if (auth()->user()->hasRole('hrd')) {
-        return redirect('/hrd/dashboard');
+        return redirect()->route('hrd.dashboard');
     }
 
     if (auth()->user()->hasRole('manager')) {
-        return redirect('/manager/dashboard');
+        return redirect()->route('manager.dashboard');
     }
 
     if (auth()->user()->hasRole('pegawai')) {
-        return redirect('/pegawai/dashboard');
+        return redirect()->route('pegawai.dashboard');
     }
 
     abort(403);
@@ -65,15 +68,36 @@ Route::middleware(['auth'])->group(function () {
 
         // dashboard
         Route::get('/dashboard', function () {
-            return view('admin.dashboard');
+
+            $totalPegawai = User::role('pegawai')->count();
+
+            $hadirHariIni = Absensi::whereDate( 'created_at', now())->count();
+
+            $pendingCuti = Cuti::where( 'status', 'pending' )->count();
+
+            $totalManager = User::role('manager')->count();
+
+            return view('admin.dashboard', compact(
+                'totalPegawai',
+                'hadirHariIni',
+                'pendingCuti',
+                'totalManager'
+            ));
         })->name('admin.dashboard');
 
         // user management
-        Route::get('/user', [UserController::class, 'index'])->name('admin.user.index');
-
-        Route::get('/user/create', [UserController::class, 'create'])->name('admin.user.create');
-
-        Route::post('/user/store', [UserController::class, 'store'])->name('admin.user.store');
+        Route::get('/user', [UserController::class, 'index'])
+            ->name('admin.user.index');
+        Route::get('/user/create', [UserController::class, 'create'])
+            ->name('admin.user.create');
+        Route::post('/user/store', [UserController::class, 'store'])
+            ->name('admin.user.store');
+        Route::get('/user/{id}/edit', [UserController::class, 'edit'])
+            ->name('admin.user.edit');
+        Route::put('/user/{id}/update', [UserController::class, 'update'])
+            ->name('admin.user.update');
+        Route::delete('/user/{id}/delete', [UserController::class, 'destroy'])
+            ->name('admin.user.delete');
 
         // karyawan
         Route::resource('karyawan', KaryawanController::class);
@@ -87,7 +111,7 @@ Route::middleware(['auth'])->group(function () {
     // =====================================================
     // HRD
     // =====================================================
-    Route::middleware(['role:hrd|admin'])->prefix('hrd')->group(function () {
+    Route::middleware(['role:hrd'])->prefix('hrd')->group(function () {
 
         // dashboard
         Route::get('/dashboard', function () {
@@ -106,55 +130,84 @@ Route::middleware(['auth'])->group(function () {
     // =====================================================
     // MANAGER
     // =====================================================
-    Route::middleware(['role:manager|admin'])->prefix('manager')->group(function () {
-        // dashboard
-        Route::get('/dashboard', function () {
-            return view('manager.dashboard');
-        })->name('manager.dashboard');
+    Route::middleware(['role:manager'])
+        ->prefix('manager')
+        ->group(function () {
+            // dashboard
+            Route::get('/dashboard', function () {
+                $totalPegawai = User::role('pegawai')->count();
 
-        // approval cuti
-        Route::get('/cuti', [CutiController::class, 'index'])->name('manager.cuti.index');
+                $hadirHariIni = Absensi::whereDate('created_at', now())->count();
 
-        Route::get('/cuti/{id}/approve', [CutiController::class, 'approve'])
-            ->name('cuti.approve');
+                $pendingCuti = Cuti::where('status', 'pending')->count();
 
-        Route::get('/cuti/{id}/reject', [CutiController::class, 'reject'])
-            ->name('cuti.reject');
-    });
+                $totalAbsensi = Absensi::count();
+
+                return view('manager.dashboard', compact('totalPegawai', 'hadirHariIni', 'pendingCuti', 'totalAbsensi'));
+            })->name('manager.dashboard');
+
+            // approval cuti
+            Route::get('/cuti', [CutiController::class, 'index'])->name('manager.cuti.index');
+
+            Route::get('/cuti/{id}/approve', [CutiController::class, 'approve'])
+                ->name('cuti.approve');
+
+            Route::get('/cuti/{id}/reject', [CutiController::class, 'reject'])
+                ->name('cuti.reject');
+
+            // MONITORING ABSENSI
+            Route::get('/absensi', [AbsensiController::class, 'harian'])
+                ->name('absensi.harian');
+            Route::get('/absensi/bulanan', [AbsensiController::class, 'bulanan'])
+                ->name('absensi.bulanan');
+        });
 
 
 
     // =====================================================
     // PEGAWAI
     // =====================================================
-    Route::middleware(['role:pegawai|admin'])->prefix('pegawai')->group(function () {
-        // dashboard
-        Route::get('/dashboard', function () {
-            return view('pegawai.dashboard');
-        })->name('pegawai.dashboard');
+    Route::middleware(['role:pegawai'])
+        ->prefix('pegawai')
+        ->group(function () {
+            // dashboard
+            Route::get('/dashboard', function () {
 
-        // lihat cuti sendiri
-        Route::get('/cuti', [CutiController::class, 'index'])
-            ->name('pegawai.cuti.index');
+                $totalCuti = Cuti::where('user_id', auth()->id())->count();
 
-        // form pengajuan
-        Route::get('/cuti/create', [CutiController::class, 'create'])
-            ->name('pegawai.cuti.create');
+                return view(
+                    'pegawai.dashboard',
+                    compact('totalCuti')
+                );
+            })->name('pegawai.dashboard');
 
-        // simpan pengajuan
-        Route::post('/cuti/store', [CutiController::class, 'store'])
-            ->name('pegawai.cuti.store');
+            // lihat cuti sendiri
+            Route::get('/cuti', [CutiController::class, 'index'])
+                ->name('pegawai.cuti.index');
 
-        // absensi
-        Route::get('/absensi', [AbsensiController::class, 'index'])
-            ->name('pegawai.absensi.index');
+            // form pengajuan
+            Route::get('/cuti/create', [CutiController::class, 'create'])
+                ->name('pegawai.cuti.create');
 
-        Route::get('/absensi/create', [AbsensiController::class, 'create'])
-            ->name('pegawai.absensi.create');
+            // simpan pengajuan
+            Route::post('/cuti/store', [CutiController::class, 'store'])
+                ->name('pegawai.cuti.store');
 
-        Route::post('/absensi/store', [AbsensiController::class, 'store'])
-            ->name('pegawai.absensi.store');
-    });
+            // absensi
+            // DATA ABSENSI
+            Route::get('/absensi', [AbsensiController::class, 'index'])
+                ->name('pegawai.absensi.index');
+
+
+            // FORM ABSEN
+            Route::get('/absensi/create', [AbsensiController::class, 'create'])
+                ->name('pegawai.absensi.create');
+
+
+            // SIMPAN ABSEN
+            Route::post('/absensi/store', [AbsensiController::class, 'store'])
+                ->name('pegawai.absensi.store');
+        });
 });
 
 

@@ -2,24 +2,136 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
      * Seed the application's database.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // =====================================================
+        // RESET CACHE SPATIE
+        // =====================================================
+        app()[PermissionRegistrar::class]
+            ->forgetCachedPermissions();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+
+
+
+
+        // =====================================================
+        // CREATE ROLE
+        // =====================================================
+        Role::firstOrCreate([
+            'name' => 'admin'
         ]);
+
+        Role::firstOrCreate([
+            'name' => 'manager'
+        ]);
+
+        Role::firstOrCreate([
+            'name' => 'pegawai'
+        ]);
+
+
+
+
+
+        // =====================================================
+        // CREATE ADMIN
+        // =====================================================
+        $admin = User::firstOrCreate(
+
+            [
+                'email' => 'admin@gmail.com'
+            ],
+
+            [
+                'name' => 'Administrator',
+
+                'password' => Hash::make(
+                    'password'
+                )
+            ]
+        );
+
+
+
+
+
+        // =====================================================
+        // ASSIGN ROLE ADMIN
+        // =====================================================
+        if (!$admin->hasRole('admin')) {
+
+            $admin->assignRole('admin');
+        }
+
+
+
+
+
+
+        // =====================================================
+        // CREATE MANAGER DEMO
+        // =====================================================
+        $manager = User::firstOrCreate(
+
+            [
+                'email' => 'manager@gmail.com'
+            ],
+
+            [
+                'name' => 'Manager',
+
+                'password' => Hash::make(
+                    'password'
+                )
+            ]
+        );
+
+
+
+        if (!$manager->hasRole('manager')) {
+
+            $manager->assignRole('manager');
+        }
+
+
+
+
+
+
+        // =====================================================
+        // CREATE PEGAWAI DEMO
+        // =====================================================
+        $pegawai = User::firstOrCreate(
+
+            [
+                'email' => 'pegawai@gmail.com'
+            ],
+
+            [
+                'name' => 'Pegawai',
+
+                'password' => Hash::make(
+                    'password'
+                )
+            ]
+        );
+
+
+
+        if (!$pegawai->hasRole('pegawai')) {
+
+            $pegawai->assignRole('pegawai');
+        }
     }
 }

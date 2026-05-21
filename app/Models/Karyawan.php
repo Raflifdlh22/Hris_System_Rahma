@@ -9,8 +9,6 @@ class Karyawan extends Model
     protected $table = 'karyawans';
     protected $fillable = [
         'user_id',
-        'name',
-        'email',
         'jabatan',
         'no_hp'
     ];

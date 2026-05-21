@@ -6,45 +6,66 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('absensis', function (Blueprint $table) {
 
             $table->id();
 
-            $table->foreignId('user_id')->constrained();
 
+
+            // USER
+            $table->foreignId('user_id')
+                ->constrained()
+                ->onDelete('cascade');
+
+
+
+            // TANGGAL
             $table->date('tanggal');
 
+
+
+            // JAM MASUK
             $table->time('jam_masuk')->nullable();
-            $table->time('jam_keluar')->nullable();
+
+
 
             // GPS
             $table->double('latitude')->nullable();
+
             $table->double('longitude')->nullable();
 
-            // foto selfie
+
+
+            // FOTO SELFIE
             $table->string('foto')->nullable();
 
-            // jarak meter
-            $table->double('jarak')->nullable();
 
+
+            // STATUS
             $table->enum('status', [
+
                 'hadir',
-                'telat',
-                'izin'
+
+                'terlambat',
+
+                'izin',
+
+                'cuti',
+
+                'alpha'
+
             ])->default('hadir');
+
+
 
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+
+
     public function down(): void
     {
         Schema::dropIfExists('absensis');

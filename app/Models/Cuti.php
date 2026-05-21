@@ -12,7 +12,8 @@ class Cuti extends Model
         'user_id',
         'tanggal_mulai',
         'tanggal_selesai',
-        'alasan'
+        'alasan',
+        'status'
     ];
     protected $casts = [
         'tanggal_mulai' => 'date',

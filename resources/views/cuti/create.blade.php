@@ -14,25 +14,20 @@
 
     <form action="{{ route('pegawai.cuti.store') }}" method="POST">
         @csrf
-
+        
         <div class="mb-3">
             <label>Tanggal Mulai</label>
-            <input type="date"
-                   name="tanggal_mulai"
-                   class="form-control">
+            <input type="date" name="tanggal_mulai" class="form-control">
         </div>
 
         <div class="mb-3">
             <label>Tanggal Selesai</label>
-            <input type="date"
-                   name="tanggal_selesai"
-                   class="form-control">
+            <input type="date" name="tanggal_selesai" class="form-control">
         </div>
 
         <div class="mb-3">
             <label>Alasan Cuti</label>
-            <textarea name="alasan"
-            class="form-control"></textarea>
+            <textarea name="alasan" class="form-control"></textarea>
         </div>
 
         <button class="btn btn-primary">
