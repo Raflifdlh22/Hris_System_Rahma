@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Absensi;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class AbsensiController extends Controller
 {
@@ -233,6 +235,115 @@ class AbsensiController extends Controller
         return view(
             'absensi.bulanan',
             compact('absensis')
+        );
+    }
+
+    // =====================================================
+    // EXPORT EXCEL CSV
+    // =====================================================
+    public function exportExcel()
+    {
+        $fileName = 'laporan-absensi.csv';
+
+        $absensis = \App\Models\Absensi::with('user')
+            ->latest()
+            ->get();
+
+        $headers = [
+
+            "Content-type"        => "text/csv",
+
+            "Content-Disposition" => "attachment; filename=$fileName",
+
+            "Pragma"              => "no-cache",
+
+            "Cache-Control"       => "must-revalidate",
+
+            "Expires"             => "0"
+
+        ];
+
+
+
+        $columns = [
+
+            'No',
+
+            'Nama',
+
+            'Tanggal',
+
+            'Jam Masuk',
+
+            'Status'
+
+        ];
+
+
+
+        $callback = function () use ($absensis, $columns) {
+            $file = fopen('php://output', 'w');
+
+
+
+            fputcsv($file, $columns);
+
+
+
+            foreach ($absensis as $key => $a) {
+                $row = [
+
+                    $key + 1,
+
+                    $a->user->name ?? '-',
+
+                    $a->tanggal,
+
+                    $a->jam_masuk,
+
+                    $a->status
+
+                ];
+
+
+
+                fputcsv($file, $row);
+            }
+
+
+
+            fclose($file);
+        };
+
+
+
+        return response()->stream(
+            $callback,
+            200,
+            $headers
+        );
+    }
+
+    // =====================================================
+    // EXPORT PDF
+    // =====================================================
+    public function exportPdf()
+    {
+        $absensis = \App\Models\Absensi::with('user')
+            ->latest()
+            ->get();
+
+
+
+        $pdf = Pdf::loadView(
+            'absensi.pdf',
+            compact('absensis')
+        );
+
+
+
+        return $pdf->download(
+            'laporan-absensi.pdf'
         );
     }
 }

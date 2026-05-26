@@ -90,7 +90,7 @@
     <li class="nav-item">
 
         <a class="nav-link"
-           href="{{ route('absensi.harian') }}">
+           href="{{ route('admin.absensi.harian') }}">
 
             <i class="fas fa-clock"></i>
 
@@ -264,7 +264,7 @@
     <li class="nav-item">
 
         <a class="nav-link"
-           href="{{ route('pegawai.absensi.index') }}">
+           href="{{ route('pegawai.absensi.create') }}">
 
             <i class="fas fa-clock"></i>
 

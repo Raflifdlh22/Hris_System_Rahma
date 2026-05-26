@@ -71,9 +71,9 @@ Route::middleware(['auth'])->group(function () {
 
             $totalPegawai = User::role('pegawai')->count();
 
-            $hadirHariIni = Absensi::whereDate( 'created_at', now())->count();
+            $hadirHariIni = Absensi::whereDate('created_at', now())->count();
 
-            $pendingCuti = Cuti::where( 'status', 'pending' )->count();
+            $pendingCuti = Cuti::where('status', 'pending')->count();
 
             $totalManager = User::role('manager')->count();
 
@@ -104,6 +104,25 @@ Route::middleware(['auth'])->group(function () {
 
         // semua data cuti
         Route::get('/cuti', [CutiController::class, 'index'])->name('admin.cuti.index');
+
+        // =====================================================
+        // MONITORING ABSENSI
+        // =====================================================
+        Route::get('/absensi', [AbsensiController::class, 'harian'])
+            ->name('admin.absensi.harian');
+
+        Route::get('/absensi/bulanan', [AbsensiController::class, 'bulanan'])
+            ->name('admin.absensi.bulanan');
+
+        Route::get(
+            '/absensi/export/excel',
+            [AbsensiController::class, 'exportExcel']
+        )->name('admin.absensi.excel');
+
+        Route::get(
+            '/absensi/export/pdf',
+            [AbsensiController::class, 'exportPdf']
+        )->name('admin.absensi.pdf');
     });
 
 
@@ -176,7 +195,7 @@ Route::middleware(['auth'])->group(function () {
                 $totalCuti = Cuti::where('user_id', auth()->id())->count();
 
                 return view(
-                    'pegawai.dashboard',
+                    'Pegawai.dashboard',
                     compact('totalCuti')
                 );
             })->name('pegawai.dashboard');
