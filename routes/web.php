@@ -123,6 +123,11 @@ Route::middleware(['auth'])->group(function () {
             '/absensi/export/pdf',
             [AbsensiController::class, 'exportPdf']
         )->name('admin.absensi.pdf');
+
+        // =====================================================
+        // EXPORT LAPORAN PDF
+        // =====================================================
+        Route::get('/laporan/pdf', [AbsensiController::class, 'exportLaporanPdf'])->name('admin.laporan.pdf');
     });
 
 
@@ -179,6 +184,9 @@ Route::middleware(['auth'])->group(function () {
                 ->name('absensi.harian');
             Route::get('/absensi/bulanan', [AbsensiController::class, 'bulanan'])
                 ->name('absensi.bulanan');
+
+            // EXPORT LAPORAN PDF
+            Route::get('/laporan/pdf', [AbsensiController::class, 'exportLaporanPdf'])->name('manager.laporan.pdf');
         });
 
 

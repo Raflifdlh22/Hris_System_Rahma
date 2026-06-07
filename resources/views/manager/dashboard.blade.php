@@ -25,7 +25,7 @@
 
         <div>
 
-            <span class="badge bg-primary p-2 shadow-sm">
+            <span class="badge bg-primary p-2 shadow-sm text-white">
 
                 {{ now()->format('d M Y') }}
 

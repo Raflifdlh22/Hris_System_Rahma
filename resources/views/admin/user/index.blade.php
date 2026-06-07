@@ -129,7 +129,7 @@
 
                                 @foreach($u->getRoleNames() as $role)
 
-                                    <span class="badge bg-primary">
+                                    <span class="badge bg-primary text-white">
 
                                         {{ strtoupper($role) }}
 

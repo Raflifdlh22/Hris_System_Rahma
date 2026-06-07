@@ -4,9 +4,55 @@
 
 <div class="container-fluid">
 
-    <h3 class="mb-4">
-        Monitoring Absensi Harian
-    </h3>
+    <!-- TITLE -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h3 class="mb-0">
+            Monitoring Absensi Harian
+        </h3>
+
+
+
+
+
+        <!-- BUTTON EXPORT -->
+        <div>
+
+            @if(auth()->user()->hasRole('admin'))
+
+                <a href="{{ route('admin.laporan.pdf') }}"
+                   class="btn btn-danger shadow-sm">
+
+                    <i class="fas fa-file-pdf"></i>
+
+                    Export PDF
+
+                </a>
+
+            @endif
+
+
+
+
+
+            @if(auth()->user()->hasRole('manager'))
+
+                <a href="{{ route('manager.laporan.pdf') }}"
+                   class="btn btn-danger shadow-sm">
+
+                    <i class="fas fa-file-pdf"></i>
+
+                    Export PDF
+
+                </a>
+
+            @endif
+
+        </div>
+
+    </div>
+
+
 
 
 
@@ -23,9 +69,15 @@
 
         </div>
 
+
+
+
+
         <div class="col-md-2">
 
             <button class="btn btn-primary">
+
+                <i class="fas fa-search"></i>
 
                 Filter
 
@@ -37,95 +89,133 @@
 
 
 
+
+
     <!-- TABLE -->
     <div class="card shadow border-0">
 
         <div class="card-body">
 
-            <table class="table table-bordered">
+            <div class="table-responsive">
 
-                <thead class="table-primary">
+                <table class="table table-bordered align-middle">
 
-                    <tr>
+                    <thead class="table-primary">
 
-                        <th>No</th>
-                        <th>Nama</th>
-                        <th>Tanggal</th>
-                        <th>Jam Masuk</th>
-                        <th>Latitude</th>
-                        <th>Longitude</th>
-                        <th>Foto</th>
+                        <tr>
 
-                    </tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Tanggal</th>
+                            <th>Jam Masuk</th>
+                            <th>Latitude</th>
+                            <th>Longitude</th>
+                            <th>Foto</th>
 
-                </thead>
+                        </tr>
 
-                <tbody>
+                    </thead>
 
-                    @forelse($absensis as $a)
 
-                    <tr>
 
-                        <td>
-                            {{ $loop->iteration }}
-                        </td>
 
-                        <td>
-                            {{ $a->user->name ?? '-' }}
-                        </td>
 
-                        <td>
-                            {{ \Carbon\Carbon::parse($a->tanggal)->format('d M Y') }}
-                        </td>
+                    <tbody>
 
-                        <td>
-                            {{ $a->jam_masuk }}
-                        </td>
+                        @forelse($absensis as $a)
 
-                        <td>
-                            {{ $a->latitude }}
-                        </td>
+                        <tr>
 
-                        <td>
-                            {{ $a->longitude }}
-                        </td>
+                            <td>
+                                {{ $loop->iteration }}
+                            </td>
 
-                        <td>
 
-                            @if($a->foto)
 
-                                <img src="{{ asset('storage/' . $a->foto) }}"
-                                     width="70"
-                                     class="rounded">
 
-                            @else
 
-                                -
+                            <td>
+                                {{ $a->user->name ?? '-' }}
+                            </td>
 
-                            @endif
 
-                        </td>
 
-                    </tr>
 
-                    @empty
 
-                    <tr>
+                            <td>
+                                {{ \Carbon\Carbon::parse($a->tanggal)->format('d M Y') }}
+                            </td>
 
-                        <td colspan="7"
-                            class="text-center">
 
-                            Tidak ada data absensi
 
-                        </td>
 
-                    </tr>
 
-                    @endforelse
+                            <td>
+                                {{ $a->jam_masuk }}
+                            </td>
 
-                </tbody>
 
-            </table>
+
+
+
+                            <td>
+                                {{ $a->latitude }}
+                            </td>
+
+
+
+
+
+                            <td>
+                                {{ $a->longitude }}
+                            </td>
+
+
+
+
+
+                            <td>
+
+                                @if($a->foto)
+
+                                    <img src="{{ asset('storage/' . $a->foto) }}"
+                                         width="70"
+                                         class="rounded shadow-sm">
+
+                                @else
+
+                                    -
+
+                                @endif
+
+                            </td>
+
+                        </tr>
+
+
+
+
+
+                        @empty
+
+                        <tr>
+
+                            <td colspan="7"
+                                class="text-center">
+
+                                Tidak ada data absensi
+
+                            </td>
+
+                        </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 
