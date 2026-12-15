@@ -1,4 +1,4 @@
-# HRIS App (Laravel)
+# HRIS & Attendance Management System (Hris_System_Rahma)
 
 Aplikasi **Human Resource Information System (HRIS)** sederhana berbasis Laravel untuk mengelola data karyawan, absensi pegawai, dan pengajuan cuti dengan pembagian akses berdasarkan role.
 
