@@ -114,16 +114,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/absensi/bulanan', [AbsensiController::class, 'bulanan'])
             ->name('admin.absensi.bulanan');
 
-        Route::get(
-            '/absensi/export/excel',
-            [AbsensiController::class, 'exportExcel']
-        )->name('admin.absensi.excel');
-
-        Route::get(
-            '/absensi/export/pdf',
-            [AbsensiController::class, 'exportPdf']
-        )->name('admin.absensi.pdf');
-
         // =====================================================
         // EXPORT LAPORAN PDF
         // =====================================================

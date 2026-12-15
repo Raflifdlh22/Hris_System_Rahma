@@ -38,62 +38,28 @@
             {{-- ADMIN --}}
             @if(auth()->user()->hasRole('admin'))
 
-                <!-- EXPORT EXCEL -->
-                <a href="{{ route('admin.absensi.excel') }}"
-                   class="btn btn-success shadow-sm rounded-pill px-4 py-2"
-                   style="transition:.2s;">
-
-                    <i class="fas fa-file-excel mr-1"></i>
-
-                    Export Excel
-
-                </a>
-
-
-
-
-
-                <!-- EXPORT PDF -->
-                <a href="{{ route('admin.absensi.pdf') }}"
+                <!-- EXPORT LAPORAN PDF -->
+                <a href="{{ route('admin.laporan.pdf') }}"
                    class="btn btn-danger shadow-sm rounded-pill px-4 py-2"
                    style="transition:.2s;">
 
                     <i class="fas fa-file-pdf mr-1"></i>
 
-                    Export PDF
+                    Export Laporan PDF
 
                 </a>
-
-
-
-
 
             {{-- MANAGER --}}
             @elseif(auth()->user()->hasRole('manager'))
 
-                <!-- EXPORT EXCEL -->
-                <a href="{{ route('manager.absensi.excel') }}"
-                   class="btn btn-success shadow-sm rounded-pill px-4 py-2"
-                   style="transition:.2s;">
-
-                    <i class="fas fa-file-excel mr-1"></i>
-
-                    Export Excel
-
-                </a>
-
-
-
-
-
-                <!-- EXPORT PDF -->
-                <a href="{{ route('manager.absensi.pdf') }}"
+                <!-- EXPORT LAPORAN PDF -->
+                <a href="{{ route('manager.laporan.pdf') }}"
                    class="btn btn-danger shadow-sm rounded-pill px-4 py-2"
                    style="transition:.2s;">
 
                     <i class="fas fa-file-pdf mr-1"></i>
 
-                    Export PDF
+                    Export Laporan PDF
 
                 </a>
 
